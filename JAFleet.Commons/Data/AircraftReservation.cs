@@ -35,7 +35,7 @@ namespace JAFleet.Commons.Data
         [Column("write_history")]
         public bool WriteHistory { get; set; } = true;
 
-        /// <summary>どこから予約したか（「単票編集」「特別塗装ニュース: 記事名」など）。画面に出すだけ</summary>
+        /// <summary>どこから予約したか（「単票編集」「機体ニュース（特別塗装）: 記事名」など）。画面に出すだけ</summary>
         [Column("source")]
         [StringLength(512)]
         public string? Source { get; set; }

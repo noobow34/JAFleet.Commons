@@ -1,10 +1,10 @@
 namespace JAFleet.Commons.Constants
 {
     /// <summary>
-    /// 特別塗装ニュースから作った更新候補（livery_news_candidate）の処理状況。
+    /// 機体ニュースから作った更新候補（aircraft_news_candidate）の処理状況。
     /// 画面で承認・却下するまではPENDINGのまま残る。
     /// </summary>
-    public static class LiveryNewsStatus
+    public static class AircraftNewsStatus
     {
         /// <summary>未処理。管理画面に出す</summary>
         public const string PENDING = "0";

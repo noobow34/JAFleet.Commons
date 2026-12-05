@@ -26,8 +26,8 @@ namespace JAFleet.Commons.Data
         public virtual DbSet<AccessLog> AccessLogs { get; set; }
         public virtual DbSet<SchedulerDef> SchedulerDefs { get; set; }
         public virtual DbSet<JcabImportSession> JcabImportSessions { get; set; }
-        public virtual DbSet<LiveryNews> LiveryNewsList { get; set; }
-        public virtual DbSet<LiveryNewsCandidate> LiveryNewsCandidates { get; set; }
+        public virtual DbSet<AircraftNews> AircraftNewsList { get; set; }
+        public virtual DbSet<AircraftNewsCandidate> AircraftNewsCandidates { get; set; }
         public virtual DbSet<SiteSetting> SiteSettings { get; set; }
         public virtual DbSet<AircraftHex> AircraftHexes { get; set; }
         public virtual DbSet<FlightRoute> FlightRoutes { get; set; }

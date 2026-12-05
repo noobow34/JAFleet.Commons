@@ -1,10 +1,10 @@
 namespace JAFleet.Commons.Constants
 {
     /// <summary>
-    /// 機体ニュース（Aviation Wire の RSS を Gemini で判定）から作る更新候補の種類（livery_news_candidate.kind）。
+    /// 機体ニュース（Aviation Wire の RSS を Gemini で判定）から作る更新候補の種類（aircraft_news_candidate.kind）。
     /// 特別塗装は aircraft.special_livery を、それ以外は aircraft.operation_code を変える。
     /// </summary>
-    public static class LiveryNewsKind
+    public static class AircraftNewsKind
     {
         /// <summary>特別塗装機が新しく登場した</summary>
         public const string LIVERY = "livery";

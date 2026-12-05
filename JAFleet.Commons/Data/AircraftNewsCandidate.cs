@@ -4,11 +4,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace JAFleet.Commons.Data
 {
     /// <summary>
-    /// 特別塗装ニュースから作った機体更新の候補。記事1本につき機体の数だけ行ができる。
+    /// 機体ニュースから作った機体更新の候補。記事1本につき機体の数だけ行ができる。
     /// 承認するとaircraft.special_liveryへ反映し、却下すると何も変えずに処理済みにする。
     /// </summary>
-    [Table("livery_news_candidate")]
-    public partial class LiveryNewsCandidate
+    [Table("aircraft_news_candidate")]
+    public partial class AircraftNewsCandidate
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -22,9 +22,9 @@ namespace JAFleet.Commons.Data
         [Column("registration_number")]
         public string? RegistrationNumber { get; set; }
 
-        /// <summary>何の候補か（<see cref="Constants.LiveryNewsKind"/>）。特別塗装・デリバリー・運航開始・退役</summary>
+        /// <summary>何の候補か（<see cref="Constants.AircraftNewsKind"/>）。特別塗装・デリバリー・運航開始・退役</summary>
         [Column("kind")]
-        public string Kind { get; set; } = Constants.LiveryNewsKind.LIVERY;
+        public string Kind { get; set; } = Constants.AircraftNewsKind.LIVERY;
 
         /// <summary>
         /// 特別塗装以外の候補で、変える先の運用状況（operation_code）。
@@ -45,9 +45,9 @@ namespace JAFleet.Commons.Data
         [Column("current_livery")]
         public string? CurrentLivery { get; set; }
 
-        /// <summary><see cref="Constants.LiveryNewsStatus"/></summary>
+        /// <summary><see cref="Constants.AircraftNewsStatus"/></summary>
         [Column("status")]
-        public string Status { get; set; } = Constants.LiveryNewsStatus.PENDING;
+        public string Status { get; set; } = Constants.AircraftNewsStatus.PENDING;
 
         /// <summary>承認して実際にaircraftへ入れた値。画面で書き換えられるのでlivery_nameとは別に持つ</summary>
         [Column("applied_livery")]

@@ -4,11 +4,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace JAFleet.Commons.Data
 {
     /// <summary>
-    /// 特別塗装ニュースのチェック結果。Aviation WireのRSSで拾った記事1本につき1行。
-    /// 特別塗装の記事でなかったものも残す。同じ記事をGeminiへ二度投げないための印になる。
+    /// 機体ニュースのチェック結果。Aviation WireのRSSで拾った記事1本につき1行。
+    /// 対象の記事でなかったものも残す。同じ記事をGeminiへ二度投げないための印になる。
     /// </summary>
-    [Table("livery_news")]
-    public partial class LiveryNews
+    [Table("aircraft_news")]
+    public partial class AircraftNews
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -29,9 +29,12 @@ namespace JAFleet.Commons.Data
         [Column("checked_at")]
         public DateTime CheckedAt { get; set; }
 
-        /// <summary>特別塗装機が登場した記事だとGeminiが判定した</summary>
-        [Column("special_livery")]
-        public bool SpecialLivery { get; set; }
+        /// <summary>
+        /// 特別塗装・デリバリー・運航開始・退役のどれかを伝える記事だと Gemini が判定した
+        /// （2026-12 までは特別塗装だけを見ていたので special_livery という列だった）
+        /// </summary>
+        [Column("relevant")]
+        public bool Relevant { get; set; }
 
         /// <summary>Geminiが書いた判定理由</summary>
         [Column("reason")]
