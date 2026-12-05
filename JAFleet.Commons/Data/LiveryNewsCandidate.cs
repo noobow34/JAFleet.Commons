@@ -22,6 +22,21 @@ namespace JAFleet.Commons.Data
         [Column("registration_number")]
         public string? RegistrationNumber { get; set; }
 
+        /// <summary>何の候補か（<see cref="Constants.LiveryNewsKind"/>）。特別塗装・デリバリー・運航開始・退役</summary>
+        [Column("kind")]
+        public string Kind { get; set; } = Constants.LiveryNewsKind.LIVERY;
+
+        /// <summary>
+        /// 特別塗装以外の候補で、変える先の運用状況（operation_code）。
+        /// 未処理なら記事から決めた値（決められなければ null。人が選ぶ）、承認したら実際に入れた値
+        /// </summary>
+        [Column("operation_code")]
+        public string? OperationCode { get; set; }
+
+        /// <summary>候補を作った時点の aircraft.operation_code</summary>
+        [Column("current_operation_code")]
+        public string? CurrentOperationCode { get; set; }
+
         /// <summary>記事から読んだ塗装名</summary>
         [Column("livery_name")]
         public string? LiveryName { get; set; }
