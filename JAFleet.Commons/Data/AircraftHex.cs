@@ -15,6 +15,8 @@ public partial class AircraftHex
     public const string SOURCE_ADSBLOL = "adsblol";
     /// <summary>ADSBdb の機体情報で引いた</summary>
     public const string SOURCE_ADSBDB = "adsbdb";
+    /// <summary>単票編集で手で入れた（テストレジの hex。エアバスの F-W… は ADSBdb に無いため）。自動では書き換えない</summary>
+    public const string SOURCE_MANUAL = "manual";
 
     [Key]
     [Column("registration_number")]
@@ -26,7 +28,7 @@ public partial class AircraftHex
     [StringLength(6)]
     public required string IcaoHex { get; set; }
 
-    /// <summary>どこで覚えたか（SOURCE_ の定数）</summary>
+    /// <summary>どこで覚えたか（SOURCE_ の定数）。テストレジの行は、機体記号の代わりにテストレジが入る</summary>
     [Column("source")]
     [StringLength(20)]
     public required string Source { get; set; }
